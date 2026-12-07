@@ -29,9 +29,21 @@ npm run preview
 
 ## Julkaisu ja QR-koodi
 
-1. Lataa `dist/`-kansion **sisältö** staattiselle palvelimelle tai määritä palvelu ajamaan `npm ci && npm run build` ja julkaisemaan `dist/`.
-2. Avaa lopullinen HTTPS-osoite. Sivusto toimii myös alihakemistossa. Käytä alihakemiston osoitteessa loppukauttaviivaa, esimerkiksi `https://example.com/joulu/`.
-3. Luo QR-koodi juuri tuolle osoitteelle. Skannaa testituloste puhelimen kameralla ja tarkista nimi, lahjan sisältö ja musiikki ennen koodin kiinnittämistä korttiin.
+### GitHub Pages
+
+1. Vie projekti GitHub-repositorioon, jossa Pages on käytettävissä. Valitse **Settings → Pages → Build and deployment → Source → GitHub Actions**. Varmista ennen julkaisua, että lahjan tiedot ja äänitiedosto saavat olla julkisia.
+2. Avaa **Actions → Publish gift and create QR code → Run workflow**. Työnkulku julkaisee sivun, tarkistaa julkisen HTTPS-osoitteen ja muodostaa QR-koodin juuri siihen osoitteeseen.
+3. Lataa työnkulun **Artifacts**-osiosta `pokemon-joulu-qr`. Se sisältää tulostettavat SVG- ja PNG-tiedostot. Säilytä koodin valkoiset reunat, ja skannaa testituloste oikealla puhelimella ennen kiinnittämistä korttiin.
+
+### Muu staattinen palvelin
+
+Lataa `dist/`-kansion **sisältö** palvelimelle tai määritä palvelu ajamaan `npm ci && npm run build` ja julkaisemaan `dist/`. Jos sivusto on alihakemistossa, käytä kanonista osoitetta, jossa on loppukauttaviiva. Kun osoite toimii julkisesti, luo QR-koodi korvaamalla esimerkkiosoite oikealla osoitteella:
+
+```sh
+npx --yes --package=qrcode@1.5.4 qrcode -t svg -e Q -q 4 -o pokemon-joulu-qr.svg https://example.com/joulu/
+```
+
+Älä tulosta paikalliseen esikatseluun tai väliaikaiseen osoitteeseen osoittavaa koodia.
 
 ## Tarkistus ennen lahjan antamista
 

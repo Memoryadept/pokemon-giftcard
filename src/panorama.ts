@@ -31,8 +31,10 @@ export function setupPanorama(gestureArea: HTMLElement) {
     measure();
   }
 
-  new ResizeObserver(measure).observe(scene);
-  mobile.addEventListener('change', syncLayout);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(measure).observe(scene);
+  else window.addEventListener('resize', measure);
+  if (typeof mobile.addEventListener === 'function') mobile.addEventListener('change', syncLayout);
+  else mobile.addListener(syncLayout);
   syncLayout();
 
   slider.addEventListener('input', () => pan(slider.valueAsNumber / 100));

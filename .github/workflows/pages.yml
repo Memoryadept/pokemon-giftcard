@@ -1,0 +1,58 @@
+name: Publish gift and create QR code
+
+# Run manually after enabling GitHub Actions as the repository's Pages source.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the public page and generate print files
+        env:
+          PUBLIC_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          [[ "$PUBLIC_URL" == https://* ]] || exit 1
+          curl --fail --silent --show-error --location --retry 8 --retry-all-errors --retry-delay 4 --max-time 15 --proto '=https' --proto-redir '=https' "$PUBLIC_URL" --output published.html
+          grep -Fq 'id="open-gift"' published.html
+          npx --yes --package=qrcode@1.5.4 -c 'qrcode -t svg -e Q -q 4 -o pokemon-joulu-qr.svg "$PUBLIC_URL" && qrcode -t png -e Q -q 4 -s 12 -o pokemon-joulu-qr.png "$PUBLIC_URL"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pokemon-joulu-qr
+          path: |
+            pokemon-joulu-qr.svg
+            pokemon-joulu-qr.png
+          if-no-files-found: error
