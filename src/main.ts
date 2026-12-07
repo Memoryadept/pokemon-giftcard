@@ -1,9 +1,17 @@
 import './style.css';
-import { gift } from './gift';
+import { gift, musicFile } from './gift';
+import { setupMusic } from './music';
 
-for (const key of ['recipient', 'greeting', 'reward'] as const) {
+const recipient = gift.recipient.trim();
+document.getElementById('recipient')!.textContent = recipient ? `, ${recipient}` : '';
+for (const key of ['greeting', 'reward'] as const) {
   document.getElementById(key)!.textContent = gift[key];
 }
+setupMusic(
+  document.querySelector<HTMLButtonElement>('#music-toggle')!,
+  document.getElementById('music-status')!,
+  musicFile,
+);
 
 const page = document.getElementById('gift')!;
 const pack = document.getElementById('pack')!;

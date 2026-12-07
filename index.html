@@ -1,55 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="fi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#100d15" />
+    <meta name="theme-color" content="#10263a" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Midnight Molt · Holiday Collector’s Edition</title>
+    <title>Pokémon-joulu · Lahja sinulle</title>
   </head>
   <body>
-    <header class="masthead" aria-label="Edition details">
-      <span class="masthead-brand"><span class="diamond" aria-hidden="true"></span> The Gift Archives</span>
-      <span class="masthead-edition">Private edition <span aria-hidden="true">/</span> 01</span>
+    <div class="winter-scene" aria-hidden="true">
+      <img class="bird bird--pidgey" src="./src/art/pidgey.svg" alt="" width="28" height="24" />
+      <img class="bird bird--swablu" src="./src/art/swablu.svg" alt="" width="34" height="24" />
+      <img class="bird bird--delibird" src="./src/art/delibird.svg" alt="" width="36" height="36" />
+    </div>
+    <header class="masthead">
+      <span class="masthead-brand"><span class="pokeball" aria-hidden="true"></span> Pokémon-joulu</span>
+      <button class="music-button" id="music-toggle" type="button" aria-pressed="false" hidden>
+        <span aria-hidden="true">♫</span> Musiikki
+      </button>
+      <p class="music-status" id="music-status" role="status"></p>
     </header>
     <main class="gift" id="gift">
       <div class="intro">
-        <p class="eyebrow"><span aria-hidden="true">✦</span> Holiday collector’s edition <span aria-hidden="true">✦</span></p>
-        <h1>Midnight <em>Molt</em></h1>
-        <p class="intro-copy">You found it. One Christmas gift, sealed for you.</p>
+        <p class="eyebrow"><span aria-hidden="true">✦</span> Delibirdin jouluposti <span aria-hidden="true">✦</span></p>
+        <h1>Pokémon-joulu</h1>
+        <p class="intro-copy">Delibird toi sinulle lahjan. Mitähän paketissa on?</p>
       </div>
       <div class="stage">
         <section class="reward-card" id="reward-card" aria-labelledby="reward-heading" hidden>
           <div class="card-content">
-            <p class="eyebrow">✦ &nbsp; Christmas dispatch &nbsp; ✦</p>
-            <h2 id="reward-heading" tabindex="-1">Merry Christmas, <em id="recipient"></em>!</h2>
+            <p class="eyebrow"><span aria-hidden="true">✦</span> Joululahjakortti <span aria-hidden="true">✦</span></p>
+            <h2 id="reward-heading" tabindex="-1">Hyvää joulua<span id="recipient"></span>!</h2>
             <p class="greeting" id="greeting"></p>
             <div class="reward">
-              <p class="eyebrow">Your gift</p>
+              <p class="eyebrow">Lahjasi</p>
               <p id="reward"></p>
             </div>
           </div>
         </section>
         <div class="pack" id="pack" aria-hidden="true">
           <div class="pack-print">
-            <div class="pack-meta"><span>Series 01</span><span>✦</span><span>No. 001</span></div>
-            <img class="crest" src="./src/midnight-crest.svg" alt="" width="280" height="230" />
-            <p class="pack-title">Midnight Molt</p>
-            <p class="pack-edition">Winter edition</p>
+            <div class="pack-meta"><span>Joulusarja</span><span>✦</span><span>01 / 01</span></div>
+            <p class="pack-brand">Pokémon</p>
+            <div class="pack-art"><img src="./src/art/delibird.svg" alt="" width="36" height="36" /></div>
+            <p class="pack-title">Delibirdin<br />jouluyllätys</p>
+            <p class="pack-edition">Yksi pakkaus · Yksi yllätys</p>
           </div>
           <div class="pack-glint"></div>
         </div>
       </div>
       <div class="action">
-        <button id="open-gift" type="button" aria-controls="reward-card" aria-expanded="false" hidden>
-          <span aria-hidden="true">✧</span> Open the pack <span aria-hidden="true">→</span>
+        <button class="open-button" id="open-gift" type="button" aria-controls="reward-card" aria-expanded="false" hidden>
+          <span aria-hidden="true">✦</span> Avaa pakkaus <span aria-hidden="true">→</span>
         </button>
-        <p class="action-note" id="sealed-note" hidden>One of one <span aria-hidden="true">·</span> Made for you</p>
-        <p class="action-note" id="opened-note" hidden>One of one <span aria-hidden="true">·</span> Yours to keep</p>
+        <p class="action-note" id="sealed-note" hidden>Vain sinulle</p>
+        <p class="action-note" id="opened-note" hidden>Nähdään korttitapahtumassa!</p>
       </div>
-      <noscript><p>This digital gift needs JavaScript to open.</p></noscript>
+      <noscript><p>Ota JavaScript käyttöön avataksesi lahjan.</p></noscript>
     </main>
-    <footer class="colophon"><span class="diamond" aria-hidden="true"></span> From the holiday collection</footer>
+    <footer class="colophon"><span class="pixel-star" aria-hidden="true">✦</span> Tehty sinulle jouluksi</footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

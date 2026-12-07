@@ -1,6 +1,10 @@
-// Edit these three values before publishing. They are public in the built site.
+// Nämä tiedot näkyvät julkaistun sivuston lähdekoodissa.
 export const gift = {
-  recipient: 'Trainer',
-  greeting: 'Here’s to a quiet Christmas, a little magic, and something new to add to your collection.',
-  reward: 'A booster pack of your choice',
-} as const;
+  recipient: '', // Jätä tyhjäksi, jos et halua nimeä tervehdykseen.
+  greeting: 'Lähdetään yhdessä korttijahtiin!',
+  reward: 'Kun menemme seuraavan kerran korttitapahtumaan, saat valita haluamasi Pokémon-kortit. Minä maksan ne!',
+};
+
+// Valinnainen: lisää käyttöön sallittu äänitiedosto public/-kansioon ja kirjoita
+// tiedostonimi tähän (esim. 'littleroot-town.mp3'). Tyhjä arvo soittaa oman sävelmän.
+export const musicFile: string = '';
