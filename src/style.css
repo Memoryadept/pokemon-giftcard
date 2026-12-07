@@ -193,3 +193,38 @@ button:active { background: #e3b989; }
   .stage { min-height: 20rem; }
   .pack { width: 14.5rem; }
 }
+
+.is-open .pack { display: none; }
+
+/* The revealed state works without animations; motion only decorates the change. */
+@media (prefers-reduced-motion: no-preference) {
+  .pack-glint { animation: foil-breathe 3s ease-in-out 2 alternate both; }
+  .is-open .pack {
+    display: grid;
+    pointer-events: none;
+    clip-path: polygon(0 21%, 21% 20%, 39% 23%, 62% 20%, 81% 22%, 100% 20%, 100% 100%, 0 100%);
+    animation: pack-fall .7s ease-in both;
+  }
+  .is-open .pack-lid {
+    clip-path: polygon(0 0, 100% 0, 100% 20%, 81% 22%, 62% 20%, 39% 23%, 21% 20%, 0 21%);
+    animation: lid-lift .6s ease-out both;
+  }
+  .is-open .reward-card { animation: card-rise .65s .13s cubic-bezier(.2, .75, .25, 1) both; }
+}
+
+@keyframes foil-breathe {
+  from { opacity: .35; transform: translateX(-12%); }
+  to { opacity: .8; transform: translateX(14%); }
+}
+@keyframes lid-lift {
+  from { transform: rotate(-3deg); }
+  to { transform: translate(1.25rem, -2.25rem) rotate(9deg); opacity: 0; visibility: hidden; }
+}
+@keyframes pack-fall {
+  from, 18% { transform: rotate(-3deg); }
+  to { transform: translate(-.65rem, 2.5rem) rotate(-8deg) scale(.93); opacity: 0; visibility: hidden; }
+}
+@keyframes card-rise {
+  from { transform: translateY(1.1rem) scale(.96); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}

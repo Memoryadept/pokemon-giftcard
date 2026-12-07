@@ -4,3 +4,30 @@ import { gift } from './gift';
 for (const key of ['recipient', 'greeting', 'reward'] as const) {
   document.getElementById(key)!.textContent = gift[key];
 }
+
+const page = document.getElementById('gift')!;
+const pack = document.getElementById('pack')!;
+const card = document.getElementById('reward-card')!;
+const heading = document.getElementById('reward-heading')!;
+const openButton = document.querySelector<HTMLButtonElement>('#open-gift')!;
+const sealedNote = document.getElementById('sealed-note')!;
+const openedNote = document.getElementById('opened-note')!;
+
+openButton.hidden = false;
+sealedNote.hidden = false;
+
+openButton.addEventListener('click', () => {
+  // Duplicate the decorative wrapper so each side of the torn seam can move independently.
+  const lid = pack.cloneNode(true) as HTMLElement;
+  lid.removeAttribute('id');
+  lid.classList.add('pack-lid');
+  pack.after(lid);
+
+  page.classList.add('is-open');
+  card.hidden = false;
+  openedNote.hidden = false;
+  sealedNote.hidden = true;
+  openButton.setAttribute('aria-expanded', 'true');
+  heading.focus();
+  openButton.hidden = true;
+}, { once: true });
