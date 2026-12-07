@@ -31,11 +31,22 @@ body {
   overflow: hidden;
   pointer-events: none;
   background:
-    linear-gradient(#0b20345c, transparent 24%),
+    radial-gradient(ellipse at 50% 32%, #0c213870 0%, transparent 62%),
+    linear-gradient(180deg, #0b20344d, transparent 24%, transparent 81%, #193c562e),
     url('./art/winter-route.svg') center bottom / cover no-repeat,
     var(--night);
   image-rendering: pixelated;
 }
+.snowfall { display: none; position: absolute; inset: 0; }
+.snowfall::before, .snowfall::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--tile-height)) -1.5rem 0;
+  background: url('./art/snow-pixels.svg') 0 0 / var(--tile-width) var(--tile-height) repeat;
+  animation: snowfall-drift var(--speed) var(--delay) linear infinite;
+}
+.snowfall::before { --tile-width: 168px; --tile-height: 144px; --speed: 14s; --delay: -8s; --drift: 12px; opacity: .31; }
+.snowfall::after { --tile-width: 280px; --tile-height: 240px; --speed: 12s; --delay: -3s; --drift: -19px; opacity: .69; background-position: 63px 37px; }
 .bird { position: absolute; display: block; height: auto; filter: drop-shadow(0 3px #0e233c55); }
 .bird--pidgey { width: clamp(2.4rem, 8vw, 6.3rem); left: clamp(.45rem, 9vw, 10rem); bottom: 21%; }
 .bird--swablu { width: clamp(2.75rem, 9vw, 7.6rem); right: clamp(.45rem, 3vw, 12rem); top: clamp(5rem, 16vh, 8.5rem); }
@@ -44,7 +55,6 @@ body {
 .masthead {
   display: flex;
   align-items: center;
-  gap: .55rem;
   color: var(--frost);
   font: 700 .71rem/1.35 var(--pixel);
   letter-spacing: .05em;
@@ -55,9 +65,11 @@ body {
   min-height: 4.2rem;
   padding: .6rem clamp(1rem, 5vw, 4.5rem);
   border-bottom: 1px solid #9ed5dc40;
-  background: #0c2036ca;
+  background: linear-gradient(90deg, #0c2036f0, #122e45db);
+  box-shadow: 0 1px #0e223b;
 }
 .masthead-brand { display: flex; align-items: center; gap: .55rem; }
+.scene-controls { display: flex; flex: none; gap: .35rem; }
 .pokeball {
   position: relative;
   display: inline-block;
@@ -88,14 +100,19 @@ body {
 }
 .eyebrow { color: var(--gold); }
 .intro { text-shadow: 0 2px 3px #0b2337, 0 0 1.4rem #0a233a; }
-.intro .eyebrow span { margin-inline: .2em; }
+.intro .eyebrow {
+  padding: .25rem .65rem;
+  border-block: 1px solid #e8bb7e55;
+  background: linear-gradient(90deg, transparent, #132d46e0 18% 82%, transparent);
+}
+.intro .eyebrow span { margin-inline: .15em; }
 h1, h2 { font-weight: 850; }
 h1 {
   color: var(--paper);
   font-size: clamp(2.25rem, 9.5vw, 5.2rem);
   letter-spacing: -.065em;
   line-height: 1;
-  text-shadow: 3px 4px #0f2c46, -2px 0 #0f2c46, 0 -2px #0f2c46;
+  text-shadow: 2px 3px #173754, 4px 5px #0e2944, 0 0 1.4rem #9adfe242;
 }
 .intro-copy, .greeting { color: var(--muted); line-height: 1.55; }
 .intro-copy { max-width: 34ch; font-size: .95rem; }
@@ -114,8 +131,8 @@ h1 {
   z-index: -1;
   inset: -.7rem 0;
   background:
-    radial-gradient(ellipse at center, #18354fcc, transparent 72%),
-    radial-gradient(ellipse at center, #bdded140, transparent 65%);
+    radial-gradient(ellipse at center, #bfecdb57, #42768a37 40%, transparent 72%),
+    radial-gradient(ellipse at center, #16314fbe, transparent 74%);
   pointer-events: none;
 }
 .pack, .reward-card { grid-area: 1 / 1; }
@@ -130,8 +147,8 @@ h1 {
   background:
     repeating-linear-gradient(90deg, #581e3b88 0 1px, transparent 1px 3px) top / 100% .65rem no-repeat,
     repeating-linear-gradient(90deg, #581e3b88 0 1px, transparent 1px 3px) bottom / 100% .65rem no-repeat,
-    linear-gradient(104deg, #842b49, #e47b73 14%, #a83e55 52%, #dc6567 81%, #742847);
-  box-shadow: .2rem .8rem 1.7rem #091a2fd9, inset 0 1px #ffe0aa99, inset 0 -1px #ffb79b99;
+    linear-gradient(104deg, #842b49, #ffd1ab 9%, #db6f69 18%, #a83e55 54%, #f8ab8e 84%, #742847);
+  box-shadow: 1px 2px #6b2842, .4rem .8rem 1.7rem #091a2fd9, inset 0 1px #ffe0aa99, inset 0 -1px #ffb79b99;
   transform: rotate(-3deg);
   overflow: hidden;
 }
@@ -141,7 +158,7 @@ h1 {
   padding: .48rem .3rem .6rem;
   border: 1px solid #ffd1a0bd;
   color: var(--paper);
-  background: linear-gradient(#1b4658 0 61%, #286773 61% 65%, #1b4658 65%);
+  background: linear-gradient(135deg, #204f5b, #142f48 75%);
   box-shadow: inset 0 0 0 2px #153a4a;
 }
 .pack-meta { display: flex; justify-content: space-between; width: 100%; color: var(--frost); font-size: .49rem; }
@@ -161,17 +178,21 @@ h1 {
   width: 100%;
   min-height: 7.1rem;
   place-items: center;
-  background: url('./art/winter-route.svg') center 73% / 180% auto no-repeat, #294c65;
+  background:
+    radial-gradient(ellipse at center, #d6efc74b, transparent 70%),
+    url('./art/winter-route.svg') 55% 78% / 184% auto no-repeat,
+    #294c65;
   image-rendering: pixelated;
-  border-block: 1px solid #9ad4db66;
+  border-block: 1px solid #b6e0d487;
+  box-shadow: inset 0 0 .85rem #0a243f9e;
 }
-.pack-art img { display: block; width: 6rem; max-width: 75%; height: auto; filter: drop-shadow(2px 3px #0b233a77); }
+.pack-art img { display: block; width: 6.2rem; max-width: 75%; height: auto; filter: drop-shadow(2px 3px #0b233a9c); }
 .pack-title { margin-top: .36rem; font-size: 1rem; font-weight: 850; line-height: 1.05; letter-spacing: -.025em; }
 .pack-edition { margin-top: .36rem; font-size: .49rem; color: var(--frost); }
 .pack-glint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 25%, #b7ebff15 39%, #ffe0ac42 48%, #f9a7af1a 56%, transparent 72%);
+  background: linear-gradient(115deg, transparent 25%, #adf8ee20 39%, #fff4bf54 47%, #fff1d83b 49%, #f9a7af22 56%, transparent 72%);
   pointer-events: none;
   opacity: .7;
 }
@@ -183,7 +204,7 @@ h1 {
   border: 1px solid #ffe4b2;
   border-radius: .7rem;
   background: linear-gradient(135deg, #e49a74, #ffdb9a 26%, #d17d76 52%, #ffe6aa 80%, #b8736b);
-  box-shadow: 0 1.1rem 2.5rem #091a2fb9;
+  box-shadow: 0 0 1.5rem #ebbe8d33, 0 1.1rem 2.5rem #091a2fb9;
   overflow-wrap: anywhere;
 }
 .card-content {
@@ -193,11 +214,31 @@ h1 {
   padding: clamp(1rem, 4vw, 1.45rem);
   border: 1px solid #122638;
   border-radius: .4rem;
-  background: radial-gradient(ellipse at top, #30566a, #172f46 75%);
+  background:
+    radial-gradient(ellipse at 50% 0%, #397782, transparent 79%),
+    linear-gradient(145deg, #244860, #172f46 80%);
 }
+.card-stamp {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border: 1px solid #f8cd8799;
+  border-radius: .35rem;
+  box-shadow: inset 0 0 0 2px #18394ca6;
+  background: url('./art/winter-route.svg') center 78% / 250% auto #294c65;
+  image-rendering: pixelated;
+}
+.card-stamp img { width: 2.5rem; height: auto; }
 h2 { font-size: clamp(1.55rem, 6vw, 2.25rem); line-height: 1.08; letter-spacing: -.045em; }
 .greeting { max-width: 37ch; font-size: .89rem; white-space: pre-line; }
-.reward { width: 100%; padding: .75rem .45rem .8rem; border: 1px solid #acdcd54d; background: #0b263c84; }
+.reward {
+  width: 100%;
+  padding: .75rem .6rem .8rem;
+  border: 1px solid #acdcd54d;
+  box-shadow: inset 0 0 0 2px #2042538c;
+  background: #0b263c9c;
+}
 #reward { margin-top: .3rem; font-size: clamp(1rem, 4vw, 1.15rem); font-weight: 750; line-height: 1.42; }
 
 .action { display: grid; justify-items: center; gap: .55rem; min-height: 4.8rem; align-content: center; }
@@ -221,10 +262,12 @@ button {
   border-color: #ffdfa3;
   background: linear-gradient(#ffe7b5, #ffcb82);
   color: #2b2630;
-  box-shadow: 0 4px #9f573e, 0 6px #10263a99;
+  box-shadow: inset 0 1px #fff3d4, 0 4px #9f573e, 0 6px #10263a99, 0 .6rem 1.4rem #10263a80;
 }
 .open-button:active { background: #ffc97d; box-shadow: 0 2px #9f573e; }
-.music-button { padding: .35rem .65rem; border-color: #8fc1cf75; background: #16374b; color: var(--frost); }
+.music-button, .snow-button { padding: .35rem .6rem; border-color: #8fc1cf75; background: #16374b; color: var(--frost); }
+.snow-button { width: 2.75rem; padding: 0; }
+.snow-button[aria-pressed='true'] { border-color: #a4d5dcba; background: #285164; }
 .music-button[aria-pressed='true'] { border-color: var(--frost); background: var(--frost); color: #122a3a; }
 .music-button span { font-size: 1rem; line-height: 1; }
 .music-status {
@@ -242,28 +285,56 @@ button {
 }
 @media (hover: hover) {
   .open-button:hover { background: #ffebc1; }
-  .music-button:hover { border-color: var(--gold); }
+  .music-button:hover, .snow-button:hover { border-color: var(--gold); }
 }
 :focus-visible { outline: 2px solid #ffe8ac; outline-offset: 4px; }
 .action-note { padding: .15rem .4rem; color: var(--frost); background: #132d45ec; font-size: .64rem; }
 
 @media (max-width: 47.99rem) and (orientation: portrait) {
-  .winter-scene { background-position: center bottom, 62% bottom, center; }
+  .winter-scene { background-position: center, center, 65% bottom, center; }
+}
+
+/* Keep the opening button in view on short phones without shrinking touch targets. */
+@media (max-width: 47.99rem) and (max-height: 36rem) and (orientation: portrait) {
+  .masthead { min-height: 3.5rem; padding-block: .3rem; }
+  .gift { gap: .55rem; padding-block: .65rem .75rem; }
+  .intro { gap: .35rem; }
+  h1 { font-size: clamp(2rem, 9.5vw, 2.65rem); }
+  .intro-copy { font-size: .85rem; }
+  .stage { min-height: 0; }
+  .pack { width: min(10rem, 75vw); padding: .5rem .25rem; }
+  .pack-print { padding-block: .35rem .45rem; }
+  .pack-brand { font-size: 1.65rem; }
+  .pack-art { min-height: 5.35rem; }
+  .pack-art img { width: 4.85rem; }
+  .pack-title { font-size: .87rem; }
+  .action { min-height: 0; gap: .45rem; }
+  .open-button { min-height: 2.75rem; }
+}
+
+@media (max-height: 29rem) and (orientation: portrait) {
+  .gift { gap: .35rem; }
+  .pack { width: min(9rem, 75vw); }
+  .pack-print { padding-block: .25rem .3rem; }
+  .pack-art { min-height: 4.4rem; }
+  .pack-art img { width: 4.05rem; }
 }
 
 @media (min-width: 48rem) {
   .bird--swablu { right: 10%; top: 28%; }
-  .stage { min-height: 18.4rem; }
-  .pack { width: 13.45rem; }
-  .pack-art { min-height: 7.8rem; }
-  .pack-art img { width: 6.75rem; }
+  .stage { min-height: 19.5rem; }
+  .pack { width: 14.55rem; }
+  .pack-art { min-height: 8.65rem; }
+  .pack-art img { width: 7.1rem; }
   .bird--delibird { display: block; }
 }
 
 .is-open .pack { display: none; }
 
 /* The reveal remains usable without the decorative seam and foil animations. */
+@media (prefers-reduced-motion: reduce) { .snow-button { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
+  .snow-enabled .snowfall { display: block; }
   .pack-glint { animation: foil-breathe 3s ease-in-out 2 alternate both; }
   .is-open .pack {
     display: grid;
@@ -278,6 +349,12 @@ button {
   .is-open .reward-card { animation: card-rise .65s .13s cubic-bezier(.2, .75, .25, 1) both; }
 }
 
+/* A full repeat in the vertical direction makes the reset seamless. */
+@keyframes snowfall-drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(var(--drift), calc(var(--tile-height) / 2)); }
+  100% { transform: translate(0, var(--tile-height)); }
+}
 @keyframes foil-breathe {
   from { opacity: .35; transform: translateX(-12%); }
   to { opacity: .8; transform: translateX(14%); }

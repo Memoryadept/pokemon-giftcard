@@ -16,6 +16,17 @@
       <path fill="#f2bf75" d="M15 5h2v2h-2zm-6 10h2v2H9zm14 3h2v2h-2zm-9 5h2v2h-2z"/>
       <path fill="#e57972" d="M17 11h2v2h-2zm-9 9h2v2H8z"/>
     </g>
+    <g id="cabin">
+      <path fill="#567e8c" opacity=".8" d="M1 22h34v3H1z"/>
+      <path fill="#273e54" d="M3 11h30v12H3zM23 2h4v8h-4z"/>
+      <path fill="#7c5666" d="M5 12h26v10H5z"/>
+      <path fill="#d5e5e3" d="M13 1h8v3h4v3h4v3h4v3h-8v-2h-4V8h-8v3H9v2H1v-3h4V7h4V4h4z"/>
+      <path fill="#334c5e" d="M13 6h8v3h4v3h4v2h-8v-3h-8v3H5v-2h4V9h4z"/>
+      <path fill="#fcd990" d="M8 16h5v4H8zm13 0h6v4h-6z"/>
+      <path fill="#d59075" d="M10 16h1v4h-1zm13 0h1v4h-1z"/>
+      <path fill="#2e4052" d="M15 15h4v8h-4z"/>
+      <path fill="#ddedeb" d="M0 22h6v2H0zm25 0h9v2h-9z"/>
+    </g>
   </defs>
   <path fill="url(#sky)" d="M0 0h384v240H0z"/>
   <path fill="url(#snow)" d="M0 0h384v210H0z"/>
@@ -33,7 +44,11 @@
     <use href="#pine" x="286" y="151"/><use href="#pine" x="310" y="157"/><use href="#pine" x="346" y="149"/>
     <use href="#lit-pine" transform="translate(13 174) scale(1.7)"/><use href="#pine" transform="translate(-19 169) scale(2)"/>
     <use href="#lit-pine" transform="translate(300 174) scale(1.6)"/><use href="#pine" transform="translate(345 158) scale(2.2)"/>
-    <use href="#lit-pine" x="104" y="181"/><use href="#pine" x="251" y="183"/>
+    <use href="#lit-pine" x="104" y="181"/><use href="#pine" x="259" y="184"/>
+    <use href="#pine" transform="translate(142 189) scale(.8)"/>
+    <use href="#cabin" x="234" y="200"/>
+    <use href="#cabin" transform="translate(74 199) scale(.8)"/>
+    <use href="#lit-pine" transform="translate(276 196) scale(.8)"/>
   </g>
   <path fill="#f1f8ed" d="M67 232h21v2H67zm36-16h7v1h-7zm145 14h13v2h-13zm-83 5h8v1h-8zm176-14h14v2h-14z"/>
 </svg>

@@ -13,6 +13,15 @@ const playOnOpen = setupMusic(
   musicFile,
 );
 
+const snowButton = document.querySelector<HTMLButtonElement>('#snow-toggle')!;
+function setSnow(enabled: boolean) {
+  document.body.classList.toggle('snow-enabled', enabled);
+  snowButton.setAttribute('aria-pressed', String(enabled));
+}
+setSnow(true);
+snowButton.hidden = false;
+snowButton.addEventListener('click', () => setSnow(snowButton.getAttribute('aria-pressed') !== 'true'));
+
 const page = document.getElementById('gift')!;
 const pack = document.getElementById('pack')!;
 const card = document.getElementById('reward-card')!;
