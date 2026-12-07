@@ -19,7 +19,7 @@ const card = document.getElementById('reward-card')!;
 const heading = document.getElementById('reward-heading')!;
 const openButton = document.querySelector<HTMLButtonElement>('#open-gift')!;
 const sealedNote = document.getElementById('sealed-note')!;
-const openedNote = document.getElementById('opened-note')!;
+const action = document.getElementById('gift-action')!;
 
 openButton.hidden = false;
 sealedNote.hidden = false;
@@ -34,9 +34,7 @@ openButton.addEventListener('click', () => {
 
   page.classList.add('is-open');
   card.hidden = false;
-  openedNote.hidden = false;
-  sealedNote.hidden = true;
   openButton.setAttribute('aria-expanded', 'true');
   heading.focus();
-  openButton.hidden = true;
+  action.hidden = true;
 }, { once: true });

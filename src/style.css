@@ -41,7 +41,7 @@ body {
 .bird--swablu { width: clamp(2.75rem, 9vw, 7.6rem); right: clamp(.45rem, 3vw, 12rem); top: clamp(5rem, 16vh, 8.5rem); }
 .bird--delibird { display: none; width: clamp(3.2rem, 7vw, 6.6rem); right: 16%; bottom: 9%; }
 
-.masthead, .colophon {
+.masthead {
   display: flex;
   align-items: center;
   gap: .55rem;
@@ -49,8 +49,6 @@ body {
   font: 700 .71rem/1.35 var(--pixel);
   letter-spacing: .05em;
   text-transform: uppercase;
-}
-.masthead {
   position: relative;
   justify-content: space-between;
   gap: .65rem;
@@ -72,15 +70,6 @@ body {
   box-shadow: 0 0 0 1px #e6ecdc;
 }
 .pokeball::after { content: ''; position: absolute; inset: 3px; border: 1px solid #121d31; border-radius: 50%; background: #fff8e9; }
-.colophon {
-  align-self: center;
-  margin: 0 1rem 1rem;
-  padding: .5rem .7rem;
-  background: #10263ae8;
-  box-shadow: 2px 2px #0e233966;
-  text-align: center;
-}
-.pixel-star { color: var(--gold); }
 
 .gift {
   display: grid;
