@@ -1,0 +1,195 @@
+:root {
+  color-scheme: dark;
+  --ink: #100d15;
+  --paper: #f7ebdc;
+  --gold: #e5c494;
+  --muted: #bcabb4;
+  --rule: #a9866740;
+  --serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --sans: system-ui, sans-serif;
+  font-family: var(--sans);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+p, h1, h2 { margin: 0; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 49%, #3b263c 0%, transparent 58%),
+    radial-gradient(ellipse at 50% -28%, #312133 0%, transparent 61%);
+}
+
+.masthead, .colophon {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: .65rem;
+  font-weight: 650;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+
+.masthead {
+  justify-content: space-between;
+  margin-inline: clamp(1rem, 5vw, 4.5rem);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-brand { display: flex; align-items: center; gap: .65rem; color: var(--gold); }
+.masthead-edition { text-align: right; }
+.masthead-edition span { margin-inline: .2em; color: var(--gold); }
+.diamond { display: inline-block; flex: none; width: .43rem; height: .43rem; transform: rotate(45deg); border: 1px solid var(--gold); }
+.colophon { justify-content: center; padding: 1rem; }
+
+.gift {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.05rem, 3.2vh, 1.9rem);
+  padding: clamp(1.6rem, 5vh, 3rem) 1rem 1rem;
+  text-align: center;
+}
+
+.intro { display: grid; justify-items: center; gap: .6rem; }
+.eyebrow, .action-note, .pack-meta, .pack-edition {
+  font-size: .66rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.eyebrow { color: var(--gold); }
+.intro .eyebrow span { margin-inline: .28em; }
+h1, h2, .pack-title, .reward #reward { font-family: var(--serif); font-weight: 400; }
+h1 { font-size: clamp(2.85rem, 11vw, 6.15rem); letter-spacing: -.065em; line-height: .98; }
+h1 em, h2 em { color: var(--gold); }
+.intro-copy, .greeting { color: var(--muted); line-height: 1.6; }
+.intro-copy { max-width: 32ch; font-size: .9rem; }
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 28rem);
+  min-height: 18.5rem;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1.35rem 0;
+  background:
+    radial-gradient(circle at 8% 32%, #e8ca9077 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 70%, #e8ca9077 0 1px, transparent 2px),
+    radial-gradient(circle at 87% 24%, #e8ca9055 0 1px, transparent 2px),
+    radial-gradient(circle, transparent 0 48%, #c39c6030 48.2% 48.5%, transparent 48.8% 57%, #c39c6022 57.2% 57.5%, transparent 57.8%);
+  pointer-events: none;
+}
+
+.pack, .reward-card { grid-area: 1 / 1; }
+.pack {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: stretch;
+  width: min(13.3rem, 78vw);
+  padding: .68rem .35rem;
+  border: 1px solid #916f59;
+  border-radius: .22rem .22rem .3rem .3rem;
+  background:
+    repeating-linear-gradient(90deg, #1a101e88 0 1px, transparent 1px 3px) top / 100% .68rem no-repeat,
+    repeating-linear-gradient(90deg, #1a101e88 0 1px, transparent 1px 3px) bottom / 100% .68rem no-repeat,
+    linear-gradient(102deg, #62464f, #291e31 15%, #483349 48%, #2d2035 85%, #684c51);
+  box-shadow: 0 1rem 2.2rem #08060bc9, inset 0 1px #e6bd8b88, inset 0 -1px #e6bd8b66;
+  transform: rotate(-3deg);
+  overflow: hidden;
+}
+
+.pack-print {
+  display: grid;
+  align-content: center;
+  padding: .78rem .45rem .8rem;
+  border: 1px solid #d5ab7766;
+  outline: 1px solid #1c1425;
+  color: var(--gold);
+  background: radial-gradient(ellipse at center, #5c3c4c, #271d2f 80%);
+}
+.pack-meta { display: flex; justify-content: space-between; font-size: .52rem; }
+.crest { display: block; width: 100%; height: auto; margin: .55rem auto .2rem; }
+.pack-title { font-size: 1.7rem; letter-spacing: -.04em; font-style: italic; line-height: 1.2; }
+.pack-edition { margin-top: .36rem; font-size: .51rem; }
+.pack-glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, #baa5da22 39%, #ffe0ac42 48%, #bb80a922 55%, transparent 72%);
+  pointer-events: none;
+  opacity: .7;
+}
+
+.reward-card {
+  position: relative;
+  width: min(100%, 25rem);
+  padding: .45rem;
+  border: 1px solid #ebc997;
+  border-radius: .8rem;
+  background: linear-gradient(135deg, #9a6f67, #eac891 29%, #946b72 56%, #f2d2a3 80%, #a67b69);
+  box-shadow: 0 1.1rem 2.75rem #08060ba6;
+  overflow-wrap: anywhere;
+}
+.card-content {
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+  padding: clamp(1rem, 5vw, 1.6rem);
+  border: 1px solid #211827;
+  border-radius: .48rem;
+  background: radial-gradient(ellipse at top, #3e2841, #201827 76%);
+}
+h2 { font-size: clamp(1.95rem, 8vw, 2.55rem); line-height: 1.05; letter-spacing: -.04em; }
+.greeting { max-width: 34ch; font-size: .875rem; white-space: pre-line; }
+.reward { width: 100%; padding: .8rem .35rem 0; border-top: 1px solid var(--rule); }
+.reward #reward { margin-top: .28rem; font-size: 1.32rem; line-height: 1.2; color: var(--paper); }
+
+.action { display: grid; justify-items: center; gap: .68rem; min-height: 4.8rem; align-content: center; }
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: .6rem 1.15rem;
+  border: 1px solid #efcd98;
+  border-radius: .23rem;
+  background: linear-gradient(125deg, #f3d9ae, #d6aa75);
+  color: #281a23;
+  font: 750 .72rem/1.35 var(--sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 .4rem 1.4rem #0b071278;
+}
+button span { font-size: 1rem; line-height: 1; }
+@media (hover: hover) { button:hover { background: #f9dfb9; } }
+button:active { background: #e3b989; }
+:focus-visible { outline: 2px solid #ffe6bf; outline-offset: 4px; }
+.action-note { color: var(--muted); font-size: .6rem; }
+.action-note span { padding-inline: .3em; color: var(--gold); }
+
+@media (min-width: 48rem) {
+  .stage { min-height: 20rem; }
+  .pack { width: 14.5rem; }
+}
