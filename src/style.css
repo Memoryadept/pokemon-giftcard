@@ -30,14 +30,26 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 32%, #0c213870 0%, transparent 62%),
-    linear-gradient(180deg, #0b20344d, transparent 24%, transparent 81%, #193c562e),
-    url('./art/winter-route.svg') center bottom / cover no-repeat,
-    var(--night);
+  background: var(--night);
   image-rendering: pixelated;
 }
-.snowfall { display: none; position: absolute; inset: 0; }
+.winter-panorama {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 100%;
+  background: url('./art/winter-route.svg') center bottom / cover no-repeat;
+}
+.winter-scene::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 32%, #0c213870 0%, transparent 62%),
+    linear-gradient(180deg, #0b20344d, transparent 24%, transparent 81%, #193c562e);
+}
+.snowfall { display: none; position: absolute; z-index: 2; inset: 0; }
 .snowfall::before, .snowfall::after {
   content: '';
   position: absolute;
@@ -290,8 +302,43 @@ button {
 :focus-visible { outline: 2px solid #ffe8ac; outline-offset: 4px; }
 .action-note { padding: .15rem .4rem; color: var(--frost); background: #132d45ec; font-size: .64rem; }
 
-@media (max-width: 47.99rem) and (orientation: portrait) {
-  .winter-scene { background-position: center, center, 65% bottom, center; }
+.pan-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  max-width: calc(100% - 1rem);
+  align-self: center;
+  margin: 0 0 .45rem;
+  padding-inline: .62rem;
+  border: 1px solid #8fc1cf75;
+  border-radius: .25rem;
+  color: var(--frost);
+  background: #102a40ed;
+  font: 700 .68rem/1.3 var(--pixel);
+  text-transform: uppercase;
+}
+.pan-controls input {
+  width: clamp(4.5rem, 24vw, 8rem);
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+@media (max-width: 47.99rem) {
+  .winter-panorama { background-position: 65% bottom; }
+  .can-pan .winter-scene { position: fixed; }
+  .can-pan .winter-panorama {
+    width: var(--panorama-width, 100%);
+    transform: translateX(var(--panorama-x, 0px));
+    background-position: center bottom;
+  }
+  .can-pan .gift { touch-action: pan-y pinch-zoom; }
+  .can-pan .bird--pidgey { left: 12%; bottom: 21%; }
+  .can-pan .bird--swablu { left: 60%; right: auto; top: 23%; }
+  .can-pan .bird--delibird { display: block; right: 12%; bottom: 12%; }
 }
 
 /* Keep the opening button in view on short phones without shrinking touch targets. */

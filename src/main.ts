@@ -1,6 +1,7 @@
 import './style.css';
 import { gift, musicFile } from './gift';
 import { setupMusic } from './music';
+import { setupPanorama } from './panorama';
 
 const recipient = gift.recipient.trim();
 document.getElementById('recipient')!.textContent = recipient ? `, ${recipient}` : '';
@@ -23,6 +24,7 @@ snowButton.hidden = false;
 snowButton.addEventListener('click', () => setSnow(snowButton.getAttribute('aria-pressed') !== 'true'));
 
 const page = document.getElementById('gift')!;
+setupPanorama(page);
 const pack = document.getElementById('pack')!;
 const card = document.getElementById('reward-card')!;
 const heading = document.getElementById('reward-heading')!;

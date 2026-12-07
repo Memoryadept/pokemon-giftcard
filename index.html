@@ -8,10 +8,12 @@
     <title>Pokémon-joulu · Lahja sinulle</title>
   </head>
   <body>
-    <div class="winter-scene" aria-hidden="true">
-      <img class="bird bird--pidgey" src="./src/art/pidgey.svg" alt="" width="28" height="24" />
-      <img class="bird bird--swablu" src="./src/art/swablu.svg" alt="" width="34" height="24" />
-      <img class="bird bird--delibird" src="./src/art/delibird.svg" alt="" width="36" height="36" />
+    <div class="winter-scene" id="winter-scene" aria-hidden="true">
+      <div class="winter-panorama" id="winter-panorama">
+        <img class="bird bird--pidgey" src="./src/art/pidgey.svg" alt="" width="28" height="24" />
+        <img class="bird bird--swablu" src="./src/art/swablu.svg" alt="" width="34" height="24" />
+        <img class="bird bird--delibird" src="./src/art/delibird.svg" alt="" width="36" height="36" />
+      </div>
       <div class="snowfall"></div>
     </div>
     <header class="masthead">
@@ -68,6 +70,10 @@
       </div>
       <noscript><p>Ota JavaScript käyttöön avataksesi lahjan.</p></noscript>
     </main>
+    <div class="pan-controls" id="pan-controls" hidden>
+      <label for="pan-position">Selaa maisemaa</label>
+      <input id="pan-position" type="range" min="0" max="100" value="57" />
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

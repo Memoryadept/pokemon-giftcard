@@ -35,4 +35,6 @@ npm run preview
 
 ## Tarkistus ennen lahjan antamista
 
+Pyyhkäise puhelimella vaakasuunnassa tai käytä **Selaa maisemaa** -liukusäädintä. Varmista, että vain taustamaisema liikkuu ja että pystysuuntainen vieritys toimii edelleen.
+
 Avaa sivu iOS Safarilla ja Android Chromella. Kokeile pakkauksen avaamista kosketuksella ja näppäimistöllä. Tarkista, että lumihiutalepainike pysäyttää lumisateen ja että käyttöjärjestelmän vähennetyn liikkeen asetus estää lumisateen ja avaamisanimaation. Tarkista VoiceOverilla tai TalkBackilla, että huomio siirtyy tervehdykseen ja lahjan kuvaus seuraa sitä. Testaa myös musiikin käynnistys ja pysäytys sekä yksi QR-skannaus mobiilidatalla.
