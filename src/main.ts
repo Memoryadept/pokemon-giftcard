@@ -14,14 +14,14 @@ const playOnOpen = setupMusic(
   musicFile,
 );
 
-const snowButton = document.querySelector<HTMLButtonElement>('#snow-toggle')!;
-function setSnow(enabled: boolean) {
-  document.body.classList.toggle('snow-enabled', enabled);
-  snowButton.setAttribute('aria-pressed', String(enabled));
+const motionButton = document.querySelector<HTMLButtonElement>('#snow-toggle')!;
+function setSceneMotion(enabled: boolean) {
+  document.body.classList.toggle('scene-motion-enabled', enabled);
+  motionButton.setAttribute('aria-pressed', String(enabled));
 }
-setSnow(true);
-snowButton.hidden = false;
-snowButton.addEventListener('click', () => setSnow(snowButton.getAttribute('aria-pressed') !== 'true'));
+setSceneMotion(true);
+motionButton.hidden = false;
+motionButton.addEventListener('click', () => setSceneMotion(motionButton.getAttribute('aria-pressed') !== 'true'));
 
 const page = document.getElementById('gift')!;
 setupPanorama(page);

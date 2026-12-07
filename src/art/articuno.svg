@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 52" shape-rendering="crispEdges">
+  <!-- Ribbon tail -->
+  <path fill="#163554" d="M59 27h6v7h-5v4H47v-2H36v2h-5v4h-5v3H14v-2H8v-3H4v-3H0v-5h7v3h5v3h10v-2h6v-4h5v-3h12v2h9v-2h5z"/>
+  <path fill="#55aadd" d="M59 29h4v4h-5v3H47v-2H36v2h-7v4h-5v3h-9v-2h-6v-3H5v-3h2v2h5v3h11v-2h7v-4h5v-3h9v2h11v-2h4z"/>
+  <path fill="#87d3ef" d="M13 40h9v1h-9zm12-2h4v2h-4zm6-4h5v2h-5zm6-3h7v2h-7zm10 2h10v2H47z"/>
+  <!-- Far wing -->
+  <path fill="#173b5b" d="M59 26h-6v-3h-6v-3h-6v-4h-8v-4h-7V8h-6V4h-4V0h13v2h9v3h9v3h8v4h5v4h5v5h5v8H59z"/>
+  <path fill="#4290c8" d="M21 2h8v2h9v3h9v3h8v4h5v4h5v5h3v4h-8v-3h-6v-3h-6v-3h-6v-4h-8v-4h-7V6h-6z"/>
+  <path fill="#76badf" d="M21 2h8v2h9v3h9v3h8v4h5v4h-5v-3h-7v-3h-8V9h-8V6h-7V4h-4z"/>
+  <!-- Body, head and three-pronged crown -->
+  <path fill="#173b5b" d="M52 27h7v-4h7v-4h5v-5h-3V9h4v2h3V6h4v3h2V5h4v7h4v4h5v2h2v4h-7v5h-4v5h-6v4h-8v3H59v-2h-7z"/>
+  <path fill="#70c3ee" d="M54 29h6v-4h7v-4h5v-6h5v-4h2v4h3V9h2v5h4v4h3v3h-4v5h-4v5h-5v3h-8v3H59v-2h-5z"/>
+  <path fill="#d5f7ff" d="M74 22h5v-3h2v4h3v5h-4v4h-5v2h-7v-3h4v-4h2zM80 14h6v2h-6z"/>
+  <path fill="#b7d6df" d="M89 18h5v2h-5z"/>
+  <path fill="#203c62" d="M84 16h3v3h-3z"/>
+  <!-- Near wing and stepped feather tips -->
+  <path fill="#173b5b" d="M69 25h6v8h-3v5h-5v4h-6v4h-8v4H42v-3h-6v-4h4v-3h-9v-5h8v-3h8v-3h9v-3h8v-1z"/>
+  <path fill="#88ccee" d="M70 27h3v5h-3v5h-5v3h-6v4h-8v4h-8v-3h-5v-1h5v-4h6v-3H33v-1h7v-2h8v-3h9v-3h8v-1z"/>
+  <path fill="#56a4d5" d="M70 32h1v4h-6v4h-6v4h-8v4h-8v-2h7v-4h7v-4h6v-3h7zM39 36h10v-2h8v-3h6v3h-5v3h-9v2h-7v-2h-3z"/>
+  <path fill="#cbf0fa" d="M56 30h8v-2h6v2h-5v2h-8zm-9 3h7v2h-7zm-4 9h6v2h-6z"/>
+</svg>

@@ -63,6 +63,14 @@ body {
 .bird--pidgey { width: clamp(2.4rem, 8vw, 6.3rem); left: clamp(.45rem, 9vw, 10rem); bottom: 21%; }
 .bird--swablu { width: clamp(2.75rem, 9vw, 7.6rem); right: clamp(.45rem, 3vw, 12rem); top: clamp(5rem, 16vh, 8.5rem); }
 .bird--delibird { display: none; width: clamp(3.2rem, 7vw, 6.6rem); right: 16%; bottom: 9%; }
+.bird--articuno {
+  display: none;
+  z-index: 1;
+  top: clamp(4.5rem, 12vh, 7rem);
+  left: 0;
+  width: clamp(4.9rem, 12vw, 10.5rem);
+  transform: translateX(-115%);
+}
 
 .masthead {
   display: flex;
@@ -381,7 +389,11 @@ button {
 /* The reveal remains usable without the decorative seam and foil animations. */
 @media (prefers-reduced-motion: reduce) { .snow-button { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .snow-enabled .snowfall { display: block; }
+  .scene-motion-enabled .snowfall { display: block; }
+  .scene-motion-enabled .bird--articuno {
+    display: block;
+    animation: articuno-flight 32s 2s linear infinite;
+  }
   .pack-glint { animation: foil-breathe 3s ease-in-out 2 alternate both; }
   .is-open .pack {
     display: grid;
@@ -394,6 +406,13 @@ button {
     animation: lid-lift .6s ease-out both;
   }
   .is-open .reward-card { animation: card-rise .65s .13s cubic-bezier(.2, .75, .25, 1) both; }
+}
+
+/* One short crossing, then wait beyond the edge of the scene. */
+@keyframes articuno-flight {
+  0% { transform: translate(-115%, .4rem) rotate(-5deg); }
+  7.5% { transform: translate(calc(50vw - 50%), -.65rem) rotate(0deg); }
+  15%, 100% { transform: translate(calc(100vw + 1rem), .2rem) rotate(4deg); }
 }
 
 /* A full repeat in the vertical direction makes the reset seamless. */
