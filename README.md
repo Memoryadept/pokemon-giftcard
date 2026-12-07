@@ -10,9 +10,9 @@ Pakkauksen avaaminen ei ole pääsynhallintaa: lahjan teksti näkyy julkaistun s
 
 ## Musiikki
 
-Musiikki alkaa vain **Musiikki**-painikkeesta. Oletuksena soi selaimen tuottama oma retropelimäinen sävelmä, ei Littleroot Townin tunnusmusiikki.
+Sivusto yrittää käynnistää *Pokémon Christmas Bash* -kappaleen heti, kun QR-linkki avataan. Jos selain estää automaattisen toiston, musiikki alkaa **Avaa pakkaus**- tai **Musiikki**-painikkeesta. **Musiikki**-painikkeella voi myös keskeyttää toiston.
 
-Jos sinulla on oikeus käyttää ja julkaista omaa Littleroot Town -äänitiedostoasi, lisää se `public/`-kansioon ja aseta esimerkiksi `musicFile = 'littleroot-town.mp3'` tiedostossa `src/gift.ts`. Tiedosto kopioituu julkaisupakettiin ja soi oletussävelmän tilalla. Jätä asetus tyhjäksi, jos haluat käyttää oletussävelmää.
+Julkaistava äänitiedosto on `public/pokemon-christmas-bash.mp3`. Jos haluat vaihtaa kappaleen, lisää käyttöön sallittu äänitiedosto `public/`-kansioon ja muuta `musicFile`-asetusta tiedostossa `src/gift.ts`. Tyhjällä asetuksella **Musiikki**-painike soittaa selaimen tuottaman oman sävelmän. Varmista ennen julkaisua, että sinulla on lupa jakaa käyttämäsi äänitiedosto.
 
 ## Paikallinen kehitys
 

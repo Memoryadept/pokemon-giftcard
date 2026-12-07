@@ -43,22 +43,7 @@ function winterLoop(context: AudioContext) {
 }
 
 export function setupMusic(button: HTMLButtonElement, status: HTMLElement, file: string) {
-  const AudioContext = window.AudioContext;
-  if (!file && !AudioContext) return;
-
-  const audio = file ? new Audio() : undefined;
-  if (audio) {
-    audio.preload = 'none';
-    audio.loop = true;
-    audio.src = `${import.meta.env.BASE_URL}${encodeURIComponent(file)}`;
-  }
-  let context: AudioContext | undefined;
-  let initialized = false;
-  let playing = false;
-  let pending = false;
-
   function showState(active: boolean) {
-    playing = active;
     button.setAttribute('aria-pressed', String(active));
   }
 
@@ -67,25 +52,62 @@ export function setupMusic(button: HTMLButtonElement, status: HTMLElement, file:
     status.textContent = 'Musiikkia ei voitu toistaa.';
   }
 
-  audio?.addEventListener('error', showError);
-  audio?.addEventListener('pause', () => showState(false));
+  if (file) {
+    const audio = new Audio();
+    audio.preload = 'none';
+    audio.loop = true;
+    audio.src = `${import.meta.env.BASE_URL}${encodeURIComponent(file)}`;
+    let usedMusicButton = false;
+
+    async function play(userInitiated: boolean) {
+      status.textContent = '';
+      try {
+        await audio.play();
+      } catch (error) {
+        if (error instanceof DOMException) {
+          if (error.name === 'AbortError') return; // Paused before playback began.
+          if (error.name === 'NotAllowedError' && !userInitiated) return; // Wait for a tap.
+        }
+        showError();
+      }
+    }
+
+    audio.addEventListener('play', () => showState(true));
+    audio.addEventListener('pause', () => showState(false));
+    audio.addEventListener('error', showError);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      usedMusicButton = true;
+      if (audio.paused) void play(true);
+      else audio.pause();
+    });
+
+    void play(false);
+    return () => {
+      // Called directly from the pack button so mobile browsers see the user gesture.
+      if (!usedMusicButton && audio.paused) void play(true);
+    };
+  }
+
+  const AudioContext = window.AudioContext;
+  if (!AudioContext) return;
+  let context: AudioContext | undefined;
+  let initialized = false;
+  let pending = false;
+
   button.hidden = false;
   button.addEventListener('click', async () => {
     if (pending) return;
     pending = true;
     status.textContent = '';
     try {
-      if (playing) {
-        if (audio) audio.pause();
-        else await context?.suspend();
+      if (context?.state === 'running') {
+        await context.suspend();
         showState(false);
       } else {
-        if (audio) await audio.play();
-        else {
-          context ??= new AudioContext();
-          await context.resume();
-          if (!initialized) { winterLoop(context); initialized = true; }
-        }
+        context ??= new AudioContext();
+        await context.resume();
+        if (!initialized) { winterLoop(context); initialized = true; }
         showState(true);
       }
     } catch {

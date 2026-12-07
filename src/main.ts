@@ -7,7 +7,7 @@ document.getElementById('recipient')!.textContent = recipient ? `, ${recipient}`
 for (const key of ['greeting', 'reward'] as const) {
   document.getElementById(key)!.textContent = gift[key];
 }
-setupMusic(
+const playOnOpen = setupMusic(
   document.querySelector<HTMLButtonElement>('#music-toggle')!,
   document.getElementById('music-status')!,
   musicFile,
@@ -25,6 +25,7 @@ openButton.hidden = false;
 sealedNote.hidden = false;
 
 openButton.addEventListener('click', () => {
+  playOnOpen?.();
   // Duplicate the decorative wrapper so each side of the torn seam can move independently.
   const lid = pack.cloneNode(true) as HTMLElement;
   lid.removeAttribute('id');
