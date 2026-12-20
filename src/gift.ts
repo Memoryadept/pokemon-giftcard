@@ -1,7 +1,7 @@
 // Nämä tiedot näkyvät julkaistun sivuston lähdekoodissa.
 export const gift = {
   recipient: '', // Jätä tyhjäksi, jos et halua nimeä tervehdykseen.
-  greeting: 'Lähdetään yhdessä korttijahtiin!',
+  greeting: '', // Jätä tyhjäksi, jos et halua tervehdystekstiä.
   reward: 'Kun menemme seuraavan kerran korttitapahtumaan, saat valita haluamasi Pokémon-kortit. Minä maksan ne!',
 };
 

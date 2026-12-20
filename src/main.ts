@@ -6,7 +6,9 @@ import { setupPanorama } from './panorama';
 const recipient = gift.recipient.trim();
 document.getElementById('recipient')!.textContent = recipient ? `, ${recipient}` : '';
 for (const key of ['greeting', 'reward'] as const) {
-  document.getElementById(key)!.textContent = gift[key];
+  const element = document.getElementById(key)!;
+  element.textContent = gift[key];
+  element.hidden = !gift[key].trim();
 }
 const playOnOpen = setupMusic(
   document.querySelector<HTMLButtonElement>('#music-toggle')!,
@@ -29,11 +31,9 @@ const pack = document.getElementById('pack')!;
 const card = document.getElementById('reward-card')!;
 const heading = document.getElementById('reward-heading')!;
 const openButton = document.querySelector<HTMLButtonElement>('#open-gift')!;
-const sealedNote = document.getElementById('sealed-note')!;
 const action = document.getElementById('gift-action')!;
 
 openButton.hidden = false;
-sealedNote.hidden = false;
 
 openButton.addEventListener('click', () => {
   playOnOpen?.();
